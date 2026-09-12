@@ -202,7 +202,7 @@ class Command(BaseCommand):
                 'name': 'Creamy Penne Alfredo Pasta',
                 'description': 'Italian penne pasta enveloped in a luxurious parmesan cheese and butter garlic sauce with sautéed mushrooms, broccoli, and herbs.',
                 'price': Decimal('280.00'),
-                'image_url': 'https://images.unsplash.com/photo-1621996346565-e3d5d6281699?w=600&auto=format&fit=crop&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&auto=format&fit=crop&q=80',
                 'is_veg': True,
                 'is_popular': False,
             },
