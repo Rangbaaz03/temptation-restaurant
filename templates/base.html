@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TEMPTATION - Modern Fine Dining & Online Food Ordering{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="py-2 border-bottom border-secondary d-none d-lg-block" style="background: #08090b; font-size: 0.85rem;">
+        <div class="container d-flex justify-content-between align-items-center text-secondary">
+            <div class="d-flex gap-4">
+                <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> Connaught Place, New Delhi, India</span>
+                <span><i class="bi bi-telephone-fill text-warning me-1"></i> +91 98765 43210</span>
+                <span><i class="bi bi-clock-fill text-warning me-1"></i> Mon - Sun: 10:00 AM - 11:30 PM</span>
+            </div>
+            <div class="d-flex gap-3 align-items-center">
+                <span>Follow Us:</span>
+                <a href="https://instagram.com" target="_blank" class="text-secondary hover-gold"><i class="bi bi-instagram"></i></a>
+                <a href="https://facebook.com" target="_blank" class="text-secondary hover-gold"><i class="bi bi-facebook"></i></a>
+                <a href="https://youtube.com" target="_blank" class="text-secondary hover-gold"><i class="bi bi-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-temptation sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="bi bi-fire text-warning"></i>
+                <span>TEMP<span class="gold-accent">TATION</span></span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <!-- Shopping Cart Icon -->
+                <a href="{% url 'cart' %}" class="cart-icon-btn me-2" title="View Cart">
+                    <i class="bi bi-bag"></i>
+                    <span class="cart-badge">{{ cart_items_count }}</span>
+                </a>
+
+                <!-- User Profile / Auth State -->
+                {% if user.is_authenticated %}
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2 text-light" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="border-radius: 8px; font-size: 0.9rem;">
+                            <i class="bi bi-person-circle text-warning"></i>
+                            <span class="d-none d-sm-inline">{{ user.first_name|default:user.username }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border-secondary shadow">
+                            <li class="px-3 py-2 border-bottom border-secondary text-secondary small">
+                                Signed in as<br><strong class="text-light">{{ user.username }}</strong>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="{% url 'my_orders' %}">
+                                    <i class="bi bi-box-seam text-warning me-2"></i> My Orders
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="{% url 'reservation' %}">
+                                    <i class="bi bi-calendar-check text-warning me-2"></i> My Bookings
+                                </a>
+                            </li>
+                            {% if user.is_staff %}
+                            <li><hr class="dropdown-divider border-secondary"></li>
+                            <li>
+                                <a class="dropdown-item py-2 text-warning" href="/admin/" target="_blank">
+                                    <i class="bi bi-speedometer2 me-2"></i> Admin Panel
+                                </a>
+                            </li>
+                            {% endif %}
+                            <li><hr class="dropdown-divider border-secondary"></li>
+                            <li>
+                                <a class="dropdown-item py-2 text-danger" href="{% url 'logout' %}">
+                                    <i class="bi bi-box-arrow-right me-2"></i> Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-gold btn-sm d-none d-sm-inline-block">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-gold btn-sm">Register</a>
+                {% endif %}
+
+                <button class="navbar-toggler border-0 ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-lg-2" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'menu' %}active{% endif %}" href="{% url 'menu' %}">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'gallery' %}active{% endif %}" href="{% url 'gallery' %}">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'reservation' %}active{% endif %}" href="{% url 'reservation' %}">Reservation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Global Messages / Alerts -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm border-0 d-flex align-items-center" role="alert">
+            <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill text-success{% elif message.tags == 'danger' %}bi-exclamation-triangle-fill text-danger{% else %}bi-info-circle-fill text-info{% endif %} fs-5 me-2"></i>
+            <div>{{ message }}</div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content Block -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Lightbox Modal for Gallery Images -->
+    <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark border-secondary">
+                <div class="modal-header border-secondary">
+                    <div>
+                        <h5 class="modal-title text-light" id="lightboxTitle">Image Preview</h5>
+                        <span class="badge bg-warning text-dark" id="lightboxCategory">Category</span>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-0">
+                    <img src="" id="lightboxImage" class="img-fluid w-100" style="max-height: 70vh; object-fit: contain;" alt="Preview">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional Footer -->
+    <footer class="footer-temptation mt-auto">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <!-- Brand Info -->
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand mb-3 d-inline-block" href="{% url 'home' %}">
+                        <i class="bi bi-fire text-warning"></i>
+                        <span>TEMP<span class="gold-accent">TATION</span></span>
+                    </a>
+                    <p class="text-secondary pe-lg-4">
+                        Experience the finest culinary masterstrokes prepared with authentic royal recipes and the freshest organic ingredients. Where taste meets sheer elegance.
+                    </p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="https://instagram.com" target="_blank" class="social-circle-btn"><i class="bi bi-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="social-circle-btn"><i class="bi bi-facebook"></i></a>
+                        <a href="https://youtube.com" target="_blank" class="social-circle-btn"><i class="bi bi-youtube"></i></a>
+                        <a href="https://twitter.com" target="_blank" class="social-circle-btn"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}"><i class="bi bi-chevron-right text-warning small"></i> Home</a></li>
+                        <li><a href="{% url 'menu' %}"><i class="bi bi-chevron-right text-warning small"></i> Menu</a></li>
+                        <li><a href="{% url 'gallery' %}"><i class="bi bi-chevron-right text-warning small"></i> Gallery</a></li>
+                        <li><a href="{% url 'reservation' %}"><i class="bi bi-chevron-right text-warning small"></i> Reservation</a></li>
+                        <li><a href="{% url 'contact' %}"><i class="bi bi-chevron-right text-warning small"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Opening Hours -->
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h5 class="footer-title">Opening Hours</h5>
+                    <ul class="list-unstyled text-secondary small mb-0">
+                        <li class="mb-2"><strong class="text-light">Monday - Friday:</strong><br> 10:00 AM - 11:30 PM</li>
+                        <li class="mb-2"><strong class="text-light">Saturday - Sunday:</strong><br> 09:30 AM - 12:00 AM</li>
+                        <li class="mb-2 text-warning"><i class="bi bi-info-circle me-1"></i> Happy Hours: 4 PM - 7 PM</li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Contact Us</h5>
+                    <ul class="list-unstyled text-secondary small mb-0">
+                        <li class="mb-2 d-flex gap-2">
+                            <i class="bi bi-geo-alt-fill text-warning flex-shrink-0 mt-1"></i>
+                            <span>42, Connaught Place, Block B, New Delhi, 110001</span>
+                        </li>
+                        <li class="mb-2 d-flex gap-2">
+                            <i class="bi bi-telephone-fill text-warning flex-shrink-0 mt-1"></i>
+                            <span>+91 98765 43210 / 011-23456789</span>
+                        </li>
+                        <li class="mb-2 d-flex gap-2">
+                            <i class="bi bi-envelope-fill text-warning flex-shrink-0 mt-1"></i>
+                            <span>reservations@temptation.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="pt-4 border-top border-secondary text-center text-secondary small">
+                <p class="mb-0">© 2026 <strong>TEMPTATION Restaurant</strong>. All Rights Reserved. Designed with passion for fine food and luxury dining.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Main Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

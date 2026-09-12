@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - TEMPTATION Fine Dining{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<section class="py-5 text-center" style="background: linear-gradient(rgba(13, 15, 18, 0.8), rgba(13, 15, 18, 0.9)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat;">
+    <div class="container py-4">
+        <span class="section-tag">Our Legacy</span>
+        <h1 class="display-4 text-light fw-bold">The TEMPTATION Story</h1>
+        <div class="gold-divider"></div>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">
+            A passionate pursuit of culinary artistry, royal heritage, and world-class fine dining hospitality.
+        </p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Story Section -->
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <span class="section-tag">Since 2016</span>
+                <h2 class="section-title">Rooted in Heritage, Perfected by Innovation</h2>
+                <div class="gold-divider left"></div>
+                <p class="text-secondary leading-relaxed">
+                    TEMPTATION was born from a singular culinary vision: to revive the regal dining traditions of ancient royal courts and translate them into a vibrant, modern gastronomic marvel. 
+                </p>
+                <p class="text-secondary leading-relaxed">
+                    Over the past decade, TEMPTATION has evolved into an iconic culinary destination celebrated by discerning food lovers, critics, and families alike. Our kitchens are guided by deep respect for traditional slow-cooking techniques (Dum Pukht, charcoal roasting, and stone-ground spices).
+                </p>
+                <p class="text-secondary leading-relaxed">
+                    Whether you join us in our opulent dining hall or enjoy our delicacies delivered fresh to your doorstep, we promise you an unforgettable voyage of taste and hospitality.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=800&auto=format&fit=crop&q=80" class="img-fluid rounded-4 border border-secondary shadow-lg" alt="Kitchen Team">
+            </div>
+        </div>
+
+        <!-- Master Chefs Section -->
+        <div class="text-center mt-5 pt-4">
+            <span class="section-tag">Culinary Maestros</span>
+            <h2 class="section-title">Meet Our Master Chefs</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-box text-center p-4">
+                    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&auto=format&fit=crop&q=80" class="rounded-circle mb-3 border border-warning" width="120" height="120" style="object-fit: cover;" alt="Chef Vikramaditya">
+                    <h5 class="text-light mb-1">Chef Vikramaditya Roy</h5>
+                    <span class="text-warning small d-block mb-3">Executive Master Chef</span>
+                    <p class="text-secondary small">Over 18 years mastering royal Awadhi, Mughlai, and North Indian slow-cooked heritage delicacies.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-box text-center p-4">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&auto=format&fit=crop&q=80" class="rounded-circle mb-3 border border-warning" width="120" height="120" style="object-fit: cover;" alt="Chef Ananya Sen">
+                    <h5 class="text-light mb-1">Chef Ananya Sen</h5>
+                    <span class="text-warning small d-block mb-3">Head of Pastry & Desserts</span>
+                    <p class="text-secondary small">Specializes in blending European patisserie techniques with authentic artisanal Indian sweets and confections.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mx-auto">
+                <div class="feature-box text-center p-4">
+                    <img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=400&auto=format&fit=crop&q=80" class="rounded-circle mb-3 border border-warning" width="120" height="120" style="object-fit: cover;" alt="Chef Sameer Khan">
+                    <h5 class="text-light mb-1">Chef Sameer Khan</h5>
+                    <span class="text-warning small d-block mb-3">Tandoor & Grills Specialist</span>
+                    <p class="text-secondary small">Master of clay-oven tandoori magic, bringing mouth-watering charcoal smokiness to every paneer tikka and naan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

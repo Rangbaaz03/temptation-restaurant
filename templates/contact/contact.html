@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - TEMPTATION Fine Dining{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<section class="py-5 text-center" style="background: linear-gradient(rgba(13, 15, 18, 0.8), rgba(13, 15, 18, 0.9)), url('https://images.unsplash.com/photo-1525610553991-2bede1a236e2?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat;">
+    <div class="container py-4">
+        <span class="section-tag">Get in Touch</span>
+        <h1 class="display-4 text-light fw-bold">Contact Us</h1>
+        <div class="gold-divider"></div>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">
+            Have questions regarding table bookings, private event hosting, catering, or feedback? We’d love to hear from you.
+        </p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Info Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-box py-4">
+                    <div class="feature-icon-circle mb-3" style="width: 55px; height: 55px; font-size: 1.4rem;">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <h6 class="text-light fw-bold">Our Location</h6>
+                    <p class="text-secondary small mb-0">42, Connaught Place, Block B, New Delhi, 110001, India</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-box py-4">
+                    <div class="feature-icon-circle mb-3" style="width: 55px; height: 55px; font-size: 1.4rem;">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+                    <h6 class="text-light fw-bold">Phone Number</h6>
+                    <p class="text-secondary small mb-0">+91 98765 43210<br>011-23456789</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-box py-4">
+                    <div class="feature-icon-circle mb-3" style="width: 55px; height: 55px; font-size: 1.4rem;">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                    <h6 class="text-light fw-bold">Email Address</h6>
+                    <p class="text-secondary small mb-0">contact@temptation.com<br>events@temptation.com</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-box py-4">
+                    <div class="feature-icon-circle mb-3" style="width: 55px; height: 55px; font-size: 1.4rem;">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <h6 class="text-light fw-bold">Opening Hours</h6>
+                    <p class="text-secondary small mb-0">Mon - Sun<br>10:00 AM - 11:30 PM</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="p-4 p-md-5 bg-dark rounded-4 border border-secondary shadow">
+                    <h3 class="text-light fw-bold mb-2">Send Us a Message</h3>
+                    <p class="text-secondary small mb-4">Feel free to drop us a note and our customer experience manager will respond shortly.</p>
+
+                    <form method="POST" action="{% url 'contact' %}">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Your Name *</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}<div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Your Email Address *</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Phone Number</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}<div class="text-danger small mt-1">{{ form.phone.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Subject *</label>
+                                {{ form.subject }}
+                                {% if form.subject.errors %}<div class="text-danger small mt-1">{{ form.subject.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-secondary small fw-bold">Message Content *</label>
+                                {{ form.message }}
+                                {% if form.message.errors %}<div class="text-danger small mt-1">{{ form.message.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-gold btn-lg w-100 py-3 fw-bold">
+                                    <i class="bi bi-send me-2"></i> Submit Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Google Maps Embed & Social Links -->
+            <div class="col-lg-5">
+                <div class="p-4 bg-dark rounded-4 border border-secondary mb-4">
+                    <h5 class="text-light fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-map text-warning"></i> Find Us on Google Maps
+                    </h5>
+                    <div class="rounded-3 overflow-hidden border border-secondary" style="height: 270px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14008.204593452417!2d77.21495914999999!3d28.63242905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd37b027d109%3A0xb053859d49457f9d!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-dark rounded-4 border border-secondary">
+                    <h5 class="text-light fw-bold mb-3">Connect on Social Media</h5>
+                    <p class="text-secondary small mb-3">Follow us for weekly chef specials, culinary masterclasses, and secret tasting invites.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://instagram.com" target="_blank" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://youtube.com" target="_blank" class="social-circle-btn" title="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="https://twitter.com" target="_blank" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

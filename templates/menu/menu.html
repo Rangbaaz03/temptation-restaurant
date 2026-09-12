@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Culinary Menu - TEMPTATION Fine Dining{% endblock %}
+
+{% block content %}
+<!-- Menu Header Banner -->
+<section class="py-5 text-center" style="background: linear-gradient(rgba(13, 15, 18, 0.8), rgba(13, 15, 18, 0.9)), url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat;">
+    <div class="container py-4">
+        <span class="section-tag">Gourmet Selection</span>
+        <h1 class="display-4 text-light fw-bold">Our Curated Menu</h1>
+        <div class="gold-divider"></div>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">
+            Explore our rich array of breakfast delights, wholesome lunch platters, and opulent dinner courses prepared with fresh, exquisite ingredients.
+        </p>
+    </div>
+</section>
+
+<!-- Filter & Search Controls -->
+<section class="py-4 border-bottom border-secondary bg-dark">
+    <div class="container">
+        <form method="GET" action="{% url 'menu' %}" class="row g-3 align-items-center justify-content-between">
+            <!-- Category Pills -->
+            <div class="col-lg-6 col-md-12 d-flex flex-wrap gap-2">
+                <a href="{% url 'menu' %}?category=all{% if search_query %}&q={{ search_query }}{% endif %}{% if veg_filter %}&veg={{ veg_filter }}{% endif %}" class="btn btn-sm {% if selected_category == 'all' %}btn-gold{% else %}btn-outline-secondary text-light{% endif %}">
+                    All Dishes
+                </a>
+                {% for cat in categories %}
+                <a href="{% url 'menu' %}?category={{ cat.name }}{% if search_query %}&q={{ search_query }}{% endif %}{% if veg_filter %}&veg={{ veg_filter }}{% endif %}" class="btn btn-sm {% if selected_category == cat.name %}btn-gold{% else %}btn-outline-secondary text-light{% endif %}">
+                    <i class="bi {{ cat.icon }} me-1"></i> {{ cat.name }}
+                </a>
+                {% endfor %}
+            </div>
+
+            <!-- Veg / Non-veg & Search -->
+            <div class="col-lg-6 col-md-12 d-flex flex-wrap gap-2 justify-content-lg-end">
+                <div class="btn-group btn-group-sm" role="group">
+                    <a href="{% url 'menu' %}?category={{ selected_category }}&veg=true{% if search_query %}&q={{ search_query }}{% endif %}" class="btn {% if veg_filter == 'true' %}btn-success{% else %}btn-outline-secondary text-light{% endif %}">
+                        <span class="veg-indicator veg me-1" style="width: 12px; height: 12px;"></span> Pure Veg
+                    </a>
+                    <a href="{% url 'menu' %}?category={{ selected_category }}&veg=false{% if search_query %}&q={{ search_query }}{% endif %}" class="btn {% if veg_filter == 'false' %}btn-danger{% else %}btn-outline-secondary text-light{% endif %}">
+                        <span class="veg-indicator non-veg me-1" style="width: 12px; height: 12px;"></span> Non-Veg
+                    </a>
+                    {% if veg_filter %}
+                    <a href="{% url 'menu' %}?category={{ selected_category }}{% if search_query %}&q={{ search_query }}{% endif %}" class="btn btn-outline-secondary text-secondary" title="Reset Diet Filter">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                    {% endif %}
+                </div>
+
+                <div class="input-group input-group-sm" style="max-width: 250px;">
+                    <input type="hidden" name="category" value="{{ selected_category }}">
+                    {% if veg_filter %}<input type="hidden" name="veg" value="{{ veg_filter }}">{% endif %}
+                    <input type="text" name="q" value="{{ search_query }}" class="form-control bg-dark text-light border-secondary" placeholder="Search dish...">
+                    <button class="btn btn-gold" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Menu Dishes Grid -->
+<section class="section-padding">
+    <div class="container">
+        {% if search_query or selected_category != 'all' or veg_filter %}
+        <div class="d-flex justify-content-between align-items-center mb-4 text-secondary">
+            <span>
+                Showing results for 
+                <strong class="text-warning">
+                    {% if selected_category != 'all' %}{{ selected_category }}{% else %}All Categories{% endif %}
+                </strong>
+                {% if veg_filter == 'true' %}(Vegetarian Only){% elif veg_filter == 'false' %}(Non-Veg Only){% endif %}
+                {% if search_query %} matching "{{ search_query }}"{% endif %}
+            </span>
+            <a href="{% url 'menu' %}" class="text-secondary small text-decoration-underline">Clear all filters</a>
+        </div>
+        {% endif %}
+
+        <div class="row g-4">
+            {% for food in foods %}
+            <div class="col-lg-4 col-md-6">
+                <div class="food-card">
+                    <div class="food-img-wrapper">
+                        <img src="{{ food.get_image_url }}" alt="{{ food.name }}" class="food-img" loading="lazy">
+                        <span class="food-category-badge">{{ food.category.name }}</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="text-light mb-0">{{ food.name }}</h5>
+                            <span class="veg-indicator {% if food.is_veg %}veg{% else %}non-veg{% endif %}" title="{% if food.is_veg %}Vegetarian{% else %}Non-Vegetarian{% endif %}"></span>
+                        </div>
+                        <p class="text-secondary small mb-3 flex-grow-1">{{ food.description }}</p>
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary">
+                            <div>
+                                <span class="text-secondary small d-block" style="font-size: 0.75rem;">Price</span>
+                                <span class="food-price">₹{{ food.price }}</span>
+                            </div>
+                            <a href="{% url 'add_to_cart' food.id %}" class="btn btn-gold">
+                                <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="p-5 bg-dark rounded-4 border border-secondary" style="max-width: 500px; margin: 0 auto;">
+                    <i class="bi bi-egg-fried text-warning display-4 d-block mb-3"></i>
+                    <h4 class="text-light">No Dishes Found</h4>
+                    <p class="text-secondary">We couldn't find any dishes matching your current selection or search term.</p>
+                    <a href="{% url 'menu' %}" class="btn btn-gold mt-2">Reset Menu Filters</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

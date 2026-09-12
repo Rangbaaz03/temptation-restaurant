@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order #{{ order.order_id }} Details - TEMPTATION{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom border-secondary">
+            <div>
+                <span class="section-tag">Order Receipt</span>
+                <h2 class="text-light fw-bold mb-0">Order #{{ order.order_id }}</h2>
+            </div>
+            <a href="{% url 'my_orders' %}" class="btn btn-outline-secondary text-light btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Back to Orders
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="p-4 bg-dark rounded-4 border border-secondary mb-4">
+                    <h5 class="text-light fw-bold mb-3">Order Items</h5>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th class="text-center">Quantity</th>
+                                    <th class="text-end">Unit Price</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order.items.all %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ item.food_name }}</strong>
+                                    </td>
+                                    <td class="text-center">{{ item.quantity }}</td>
+                                    <td class="text-end text-secondary">₹{{ item.price }}</td>
+                                    <td class="text-end text-warning fw-bold">₹{{ item.subtotal }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="3" class="text-end">Grand Total:</th>
+                                    <th class="text-end text-warning fs-5">₹{{ order.total_amount }}</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="p-4 bg-dark rounded-4 border border-secondary mb-4">
+                    <h5 class="text-light fw-bold mb-3">Delivery & Status</h5>
+                    
+                    <div class="mb-3">
+                        <small class="text-secondary d-block">Order Status</small>
+                        <span class="badge-status 
+                            {% if order.order_status == 'Pending' %}pending
+                            {% elif order.order_status == 'Preparing' %}preparing
+                            {% elif order.order_status == 'Out for Delivery' %}out_for_delivery
+                            {% elif order.order_status == 'Delivered' %}delivered
+                            {% else %}cancelled{% endif %}">
+                            {{ order.order_status }}
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-secondary d-block">Payment Status</small>
+                        <span class="badge {% if order.payment_status == 'Paid' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                            {{ order.payment_status }} ({{ order.get_payment_method_display }})
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-secondary d-block">Delivery Address</small>
+                        <span class="text-light">{{ order.name }}<br>{{ order.address }}<br>{{ order.city }} - {{ order.pincode }}<br>Phone: {{ order.phone }}</span>
+                    </div>
+
+                    <div>
+                        <small class="text-secondary d-block">Date Placed</small>
+                        <span class="text-light">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

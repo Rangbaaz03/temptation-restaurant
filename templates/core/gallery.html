@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photo Gallery - TEMPTATION{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<section class="py-5 text-center" style="background: linear-gradient(rgba(13, 15, 18, 0.8), rgba(13, 15, 18, 0.9)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat;">
+    <div class="container py-4">
+        <span class="section-tag">Visual Feast</span>
+        <h1 class="display-4 text-light fw-bold">Our Photo Gallery</h1>
+        <div class="gold-divider"></div>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">
+            A glimpse into the ambiance, artistry, culinary creations, and unforgettable moments crafted at TEMPTATION.
+        </p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Category Filter Pills -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+            {% for cat_val, cat_label in categories %}
+            <a href="{% url 'gallery' %}?category={{ cat_val }}" class="btn btn-sm {% if selected_category == cat_val %}btn-gold{% else %}btn-outline-secondary text-light{% endif %}">
+                {{ cat_label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Responsive Grid with Lightbox Triggers -->
+        <div class="row g-4">
+            {% for img in images %}
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryLightboxModal"
+                     data-img-src="{{ img.get_image_url }}"
+                     data-img-title="{{ img.title }}"
+                     data-img-category="{{ img.get_category_display }}">
+                    <img src="{{ img.get_image_url }}" alt="{{ img.title }}" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="badge bg-warning text-dark align-self-start mb-2" style="font-size: 0.75rem;">
+                            {{ img.get_category_display }}
+                        </span>
+                        <h5 class="text-light fw-bold mb-1">{{ img.title }}</h5>
+                        <small class="text-secondary"><i class="bi bi-arrows-fullscreen text-warning me-1"></i> Click to enlarge</small>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="p-5 bg-dark rounded-4 border border-secondary" style="max-width: 500px; margin: 0 auto;">
+                    <i class="bi bi-images text-warning display-4 d-block mb-3"></i>
+                    <h4 class="text-light">No Gallery Photos Yet</h4>
+                    <p class="text-secondary">Photos for this category will be uploaded shortly.</p>
+                    <a href="{% url 'gallery' %}" class="btn btn-gold mt-2">View All Photos</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

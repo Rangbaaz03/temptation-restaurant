@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book a Table - TEMPTATION Fine Dining{% endblock %}
+
+{% block content %}
+<!-- Reservation Banner -->
+<section class="py-5 text-center" style="background: linear-gradient(rgba(13, 15, 18, 0.8), rgba(13, 15, 18, 0.9)), url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat;">
+    <div class="container py-4">
+        <span class="section-tag">Reserve Your Experience</span>
+        <h1 class="display-4 text-light fw-bold">Online Table Reservation</h1>
+        <div class="gold-divider"></div>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">
+            Book an intimate dinner table, a family gathering, or a corporate party. Our hospitality team ensures your evening is seamless and unforgettable.
+        </p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <!-- Reservation Form Card -->
+            <div class="col-lg-7">
+                <div class="p-4 p-md-5 bg-dark rounded-4 border border-secondary shadow">
+                    <h3 class="text-light fw-bold mb-2">Book Your Table</h3>
+                    <p class="text-secondary small mb-4">Please fill in the form below. We will confirm your table shortly via SMS/Email.</p>
+
+                    <form method="POST" action="{% url 'reservation' %}">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Full Name *</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}<div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Email Address *</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Phone Number *</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}<div class="text-danger small mt-1">{{ form.phone.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Number of Guests *</label>
+                                {{ form.number_of_guests }}
+                                {% if form.number_of_guests.errors %}<div class="text-danger small mt-1">{{ form.number_of_guests.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Reservation Date *</label>
+                                {{ form.reservation_date }}
+                                {% if form.reservation_date.errors %}<div class="text-danger small mt-1">{{ form.reservation_date.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">Reservation Time *</label>
+                                {{ form.reservation_time }}
+                                {% if form.reservation_time.errors %}<div class="text-danger small mt-1">{{ form.reservation_time.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-secondary small fw-bold">Special Request or Dietary Notes</label>
+                                {{ form.special_request }}
+                                {% if form.special_request.errors %}<div class="text-danger small mt-1">{{ form.special_request.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-gold btn-lg w-100 py-3 fw-bold">
+                                    <i class="bi bi-calendar2-check me-2"></i> Confirm Reservation Request
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dining Policies & Information -->
+            <div class="col-lg-5">
+                <div class="p-4 bg-dark rounded-4 border border-secondary mb-4">
+                    <h5 class="text-light fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-info-circle text-warning"></i> Reservation Policies
+                    </h5>
+                    <ul class="text-secondary small mb-0 ps-3">
+                        <li class="mb-2">Tables are held for up to <strong>15 minutes</strong> after the reservation time.</li>
+                        <li class="mb-2">For large parties (> 10 guests), please contact our event coordinator at <strong>+91 98765 43210</strong>.</li>
+                        <li class="mb-2">Special decor for birthdays & anniversaries is available upon prior request.</li>
+                        <li class="mb-0">Smart casual attire is recommended for our dining area.</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-dark rounded-4 border border-secondary">
+                    <h5 class="text-light fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-clock-history text-warning"></i> Service Timings
+                    </h5>
+                    <div class="d-flex justify-content-between text-secondary small py-2 border-bottom border-secondary">
+                        <span>Breakfast Buffet</span>
+                        <strong class="text-light">08:00 AM - 11:00 AM</strong>
+                    </div>
+                    <div class="d-flex justify-content-between text-secondary small py-2 border-bottom border-secondary">
+                        <span>Lunch Hours</span>
+                        <strong class="text-light">12:30 PM - 03:30 PM</strong>
+                    </div>
+                    <div class="d-flex justify-content-between text-secondary small py-2">
+                        <span>Dinner Service</span>
+                        <strong class="text-light">07:00 PM - 11:30 PM</strong>
+                    </div>
+                </div>
+
+                {% if user.is_authenticated and user_reservations %}
+                <div class="p-4 bg-dark rounded-4 border border-secondary mt-4">
+                    <h5 class="text-light fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-journal-bookmark text-warning"></i> Your Recent Bookings
+                    </h5>
+                    <div class="list-group list-group-flush">
+                        {% for res in user_reservations %}
+                        <div class="list-group-item bg-transparent text-light border-secondary px-0 py-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="d-block small">{{ res.reservation_date }} at {{ res.reservation_time }}</strong>
+                                <small class="text-secondary">{{ res.number_of_guests }} Guests</small>
+                            </div>
+                            <span class="badge-status 
+                                {% if res.status == 'Confirmed' %}confirmed
+                                {% elif res.status == 'Cancelled' %}cancelled
+                                {% else %}pending{% endif %}">
+                                {{ res.status }}
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
