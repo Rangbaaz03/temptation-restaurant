@@ -64,11 +64,6 @@ python manage.py migrate
 python manage.py seed_data
 ```
 
-> **Default Admin Credentials**:
-> - **Username**: `admin`
-> - **Password**: `admin123`
-> - **Admin URL**: `http://127.0.0.1:8000/admin/`
-
 ### 6. Start development server
 ```bash
 python manage.py runserver
