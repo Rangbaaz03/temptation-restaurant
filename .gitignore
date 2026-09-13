@@ -7,7 +7,7 @@ __pycache__/
 *$py.class
 
 # SQLite Database (optional: keep commented if you want live demo db pre-populated, but recommended to generate live via seed_data)
-# db.sqlite3
+db.sqlite3
 
 # Django Media & Uploads
 media/
