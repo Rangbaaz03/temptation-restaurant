@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://temptation-restaurant.onrender.com/sitemap.xml
