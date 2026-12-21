@@ -1,5 +1,8 @@
 from django.db import models
 
+from .utils import resolve_model_image_url
+
+
 class GalleryImage(models.Model):
     CATEGORY_CHOICES = (
         ('Interior', 'Restaurant Interior'),
@@ -19,11 +22,13 @@ class GalleryImage(models.Model):
         ordering = ['-created_at']
 
     def get_image_url(self):
-        if self.image:
-            return self.image.url
-        elif self.image_url:
-            return self.image_url
-        return 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80'
+        """Return uploaded media URL, matching local static gallery image, external URL, or fallback."""
+        return resolve_model_image_url(
+            self.image,
+            self.image_url,
+            "gallery",
+            "images/gallery/photo-1517248135467-4c7edcad34c4.avif",
+        )
 
     def __str__(self):
         return f"{self.title} ({self.get_category_display()})"

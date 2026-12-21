@@ -1,6 +1,10 @@
+import re
 from django import forms
 from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from core.validators import validate_person_name
+
 
 class UserRegistrationForm(forms.ModelForm):
     full_name = forms.CharField(
@@ -10,6 +14,10 @@ class UserRegistrationForm(forms.ModelForm):
             'class': 'form-control form-control-lg bg-dark text-light border-secondary',
             'placeholder': 'Enter your full name',
             'autocomplete': 'name',
+            'minlength': '2',
+            'maxlength': '150',
+            'pattern': r"[A-Za-z][A-Za-z\s.'-]{1,149}",
+            'title': 'Enter your full name using letters only',
         })
     )
     email = forms.EmailField(
@@ -27,26 +35,37 @@ class UserRegistrationForm(forms.ModelForm):
             'class': 'form-control form-control-lg bg-dark text-light border-secondary',
             'placeholder': 'Choose a username',
             'autocomplete': 'username',
+            'minlength': '3',
+            'maxlength': '150',
+            'pattern': r'(?=.*[A-Za-z])[A-Za-z0-9_.-]{3,150}',
+            'title': 'At least 3 characters (letters, numbers, _, ., -; cannot be numbers only)',
         })
     )
     password = forms.CharField(
+        min_length=6,
         widget=forms.PasswordInput(attrs={
             'class': 'form-control form-control-lg bg-dark text-light border-secondary',
-            'placeholder': 'Create a strong password',
+            'placeholder': 'Create a strong password (min 6 chars)',
             'autocomplete': 'new-password',
+            'minlength': '6',
         })
     )
     confirm_password = forms.CharField(
+        min_length=6,
         widget=forms.PasswordInput(attrs={
             'class': 'form-control form-control-lg bg-dark text-light border-secondary',
             'placeholder': 'Confirm your password',
             'autocomplete': 'new-password',
+            'minlength': '6',
         })
     )
 
     class Meta:
         model = User
         fields = ['username', 'email']
+
+    def clean_full_name(self):
+        return validate_person_name(self.cleaned_data.get('full_name'), "Full Name")
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
@@ -55,10 +74,22 @@ class UserRegistrationForm(forms.ModelForm):
         return email
 
     def clean_username(self):
-        username = self.cleaned_data.get('username')
+        username = (self.cleaned_data.get('username') or '').strip()
+        if len(username) < 3:
+            raise ValidationError("Username must be at least 3 characters long.")
+        if username.isdigit():
+            raise ValidationError("Username cannot contain only numbers.")
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", username):
+            raise ValidationError("Username may only contain letters, numbers, underscores, dots, and hyphens.")
         if User.objects.filter(username__iexact=username).exists():
             raise ValidationError("This username is already taken. Please choose another.")
         return username
+
+    def clean_password(self):
+        password = self.cleaned_data.get('password')
+        if password:
+            validate_password(password)
+        return password
 
     def clean(self):
         cleaned_data = super().clean()

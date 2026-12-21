@@ -1,6 +1,8 @@
 from django.db import models
 from django.utils.text import slugify
 
+from core.utils import resolve_model_image_url
+
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=120, unique=True, blank=True)
@@ -54,11 +56,13 @@ class Food(models.Model):
         super().save(*args, **kwargs)
 
     def get_image_url(self):
-        if self.image:
-            return self.image.url
-        elif self.image_url:
-            return self.image_url
-        return 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80'
+        """Return uploaded media URL, matching local static dish image, external URL, or fallback."""
+        return resolve_model_image_url(
+            self.image,
+            self.image_url,
+            "food",
+            "images/food/photo-1546069901-ba9599a7e63c.jpg",
+        )
 
     def __str__(self):
         return f"{self.name} (Rs. {self.price})"

@@ -57,4 +57,17 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
+    // 5. Client-side numeric & phone input sanitization
+    document.querySelectorAll('input[type="tel"]').forEach(input => {
+        input.addEventListener('input', function () {
+            this.value = this.value.replace(/[^0-9+\-\s]/g, '');
+        });
+    });
+
+    document.querySelectorAll('input[inputmode="numeric"]:not([type="number"])').forEach(input => {
+        input.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '');
+        });
+    });
 });
